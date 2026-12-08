@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+   {% extends 'base.html' %}
+
+{% block title %}Edit Question{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-8">
+
+            <div class="card shadow p-4">
+
+                <div class="card-header bg-primary text-white text-center">
+                    <h3>Edit Question</h3>
+                </div>
+
+                <div class="card-body">
+
+                    <form method="POST">
+
+                        <!-- Select Quiz -->
+                        <div class="mb-3">
+
+                            <label class="form-label">Select Quiz</label>
+
+                            <select name="quiz_id" class="form-select" required>
+
+                                {% for quiz in quizzes %}
+
+                                <option value="{{ quiz.id }}"
+                                {% if quiz.id == question.quiz_id %}selected{% endif %}>
+
+                                    {{ quiz.title }}
+
+                                </option>
+
+                                {% endfor %}
+
+                            </select>
+
+                        </div>
+
+                        <!-- Question -->
+                        <div class="mb-3">
+
+                            <label class="form-label">Question</label>
+
+                            <textarea name="question"
+                            class="form-control"
+                            rows="3"
+                            required>{{ question.question }}</textarea>
+
+                        </div>
+
+                        <!-- Option 1 -->
+                        <div class="mb-3">
+
+                            <label class="form-label">Option 1</label>
+
+                            <input type="text"
+                            name="option1"
+                            class="form-control"
+                            value="{{ question.option1 }}"
+                            required>
+
+                        </div>
+
+                        <!-- Option 2 -->
+                        <div class="mb-3">
+
+                            <label class="form-label">Option 2</label>
+
+                            <input type="text"
+                            name="option2"
+                            class="form-control"
+                            value="{{ question.option2 }}"
+                            required>
+
+                        </div>
+
+                        <!-- Option 3 -->
+                        <div class="mb-3">
+
+                            <label class="form-label">Option 3</label>
+
+                            <input type="text"
+                            name="option3"
+                            class="form-control"
+                            value="{{ question.option3 }}"
+                            required>
+
+                        </div>
+
+                        <!-- Option 4 -->
+                        <div class="mb-3">
+
+                            <label class="form-label">Option 4</label>
+
+                            <input type="text"
+                            name="option4"
+                            class="form-control"
+                            value="{{ question.option4 }}"
+                            required>
+
+                        </div>
+
+                        <!-- Correct Answer -->
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Select Correct Answer
+                            </label>
+
+                            <select name="answer"
+                            class="form-select"
+                            required>
+
+                                <option value="1"
+                                {% if question.answer|string == '1' %}selected{% endif %}>
+                                    Option 1
+                                </option>
+
+                                <option value="2"
+                                {% if question.answer|string == '2' %}selected{% endif %}>
+                                    Option 2
+                                </option>
+
+                                <option value="3"
+                                {% if question.answer|string == '3' %}selected{% endif %}>
+                                    Option 3
+                                </option>
+
+                                <option value="4"
+                                {% if question.answer|string == '4' %}selected{% endif %}>
+                                    Option 4
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="d-grid gap-2">
+
+                            <button type="submit" class="btn btn-success">
+                                Update Question
+                            </button>
+
+                            <a href="{{ url_for('view_question') }}"
+                            class="btn btn-secondary">
+                                Back to Questions
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+</body>
+</html>

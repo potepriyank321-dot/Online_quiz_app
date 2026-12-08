@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    {% extends 'base.html' %}
+
+{% block title %}Attempt Quiz{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="card shadow p-4">
+
+        <h2 class="text-center mb-4">Attempt Quiz</h2>
+
+        <h4>{{ quiz.title }}</h4>
+
+        <p>{{ quiz.description }}</p>
+
+        <hr>
+
+        {% if questions %}
+
+        <form method="POST">
+
+            {% for question in questions %}
+
+            <div class="mb-4">
+
+                <h5>
+                    Q{{ loop.index }}. {{ question.question }}
+                </h5>
+
+                <div class="form-check">
+
+                    <input type="radio"
+                           name="answer_{{ question.id }}"
+                           value="1"
+                           class="form-check-input"
+                           required>
+
+                    <label class="form-check-label">
+                        {{ question.option1 }}
+                    </label>
+
+                </div>
+
+                <div class="form-check">
+
+                    <input type="radio"
+                           name="answer_{{ question.id }}"
+                           value="2"
+                           class="form-check-input">
+
+                    <label class="form-check-label">
+                        {{ question.option2 }}
+                    </label>
+
+                </div>
+
+                <div class="form-check">
+
+                    <input type="radio"
+                           name="answer_{{ question.id }}"
+                           value="3"
+                           class="form-check-input">
+
+                    <label class="form-check-label">
+                        {{ question.option3 }}
+                    </label>
+
+                </div>
+
+                <div class="form-check">
+
+                    <input type="radio"
+                           name="answer_{{ question.id }}"
+                           value="4"
+                           class="form-check-input">
+
+                    <label class="form-check-label">
+                        {{ question.option4 }}
+                    </label>
+
+                </div>
+
+            </div>
+
+            <hr>
+
+            {% endfor %}
+
+            <div class="text-center">
+
+                <button type="submit" class="btn btn-success">
+                    Submit Quiz
+                </button>
+
+            </div>
+
+        </form>
+
+        {% else %}
+
+        <div class="alert alert-warning text-center">
+            No Questions Available for this Quiz!
+        </div>
+
+        <div class="text-center">
+
+            <a href="{{ url_for('student_dashboard') }}"
+               class="btn btn-primary">
+                Back to Dashboard
+            </a>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}
+</body>
+</html>
